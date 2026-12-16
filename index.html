@@ -1,0 +1,959 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InsurancePro | Insurance Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>InsurancePro</span>
+        </div>
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <a href="#" class="nav-link active" data-page="home">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+
+        <a href="#" class="nav-link" data-page="dashboard">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <div class="menu-heading">INSURANCE MANAGEMENT</div>
+
+        <a href="#" class="nav-link" data-page="policies">
+            <i class="fa-solid fa-file-shield"></i>
+            <span>Policy Management</span>
+        </a>
+
+        <a href="#" class="nav-link" data-page="claims">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <span>Claims Management</span>
+        </a>
+
+        <a href="#" class="nav-link" data-page="customers">
+            <i class="fa-solid fa-users"></i>
+            <span>Customer Management</span>
+        </a>
+
+        <a href="#" class="nav-link" data-page="agents">
+            <i class="fa-solid fa-user-tie"></i>
+            <span>Agent Management</span>
+        </a>
+
+        <a href="#" class="nav-link" data-page="premium">
+            <i class="fa-solid fa-calculator"></i>
+            <span>Premium Calculation</span>
+        </a>
+
+        <a href="#" class="nav-link" data-page="renewals">
+            <i class="fa-solid fa-rotate"></i>
+            <span>Policy Renewal</span>
+        </a>
+
+        <div class="menu-heading">REPORTS & ACCOUNT</div>
+
+        <a href="#" class="nav-link" data-page="reports">
+            <i class="fa-solid fa-chart-column"></i>
+            <span>Reports</span>
+        </a>
+
+        <a href="#" class="nav-link" data-page="login">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Login</span>
+        </a>
+
+        <a href="#" class="nav-link" data-page="register">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Register</span>
+        </a>
+
+        <div class="sidebar-bottom">
+            <button id="themeToggle" type="button">
+                <i class="fa-solid fa-moon"></i>
+                Dark Mode
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button id="menuToggle" class="menu-toggle" type="button">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h2 id="pageTitle">Home</h2>
+
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="admin-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <span>Admin</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- HOME PAGE -->
+        <section class="page active" id="home">
+
+            <div class="welcome-banner">
+
+                <div class="welcome-content">
+
+                    <h1>Welcome to InsurancePro!</h1>
+
+                    <p>
+                        Your complete Insurance Management System.
+                        Manage policies, claims, customers and agents
+                        all in one place.
+                    </p>
+
+                </div>
+
+                <div class="banner-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+
+                <h2>Explore Modules</h2>
+
+                <p>
+                    Select a module to manage your insurance operations.
+                </p>
+
+            </div>
+
+
+            <div class="module-grid">
+
+                <div class="module-card" data-go="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <h3>Dashboard</h3>
+                    <p>View insurance statistics and business activities.</p>
+                </div>
+
+                <div class="module-card" data-go="policies">
+                    <i class="fa-solid fa-file-shield"></i>
+                    <h3>Policy Management</h3>
+                    <p>Create, update and manage insurance policies.</p>
+                </div>
+
+                <div class="module-card" data-go="claims">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                    <h3>Claims Management</h3>
+                    <p>Track and manage customer insurance claims.</p>
+                </div>
+
+                <div class="module-card" data-go="customers">
+                    <i class="fa-solid fa-users"></i>
+                    <h3>Customer Management</h3>
+                    <p>Add, edit and manage customer information.</p>
+                </div>
+
+                <div class="module-card" data-go="agents">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <h3>Agent Management</h3>
+                    <p>Manage insurance agents and their performance.</p>
+                </div>
+
+                <div class="module-card" data-go="premium">
+                    <i class="fa-solid fa-calculator"></i>
+                    <h3>Premium Calculation</h3>
+                    <p>Calculate insurance premiums easily.</p>
+                </div>
+
+                <div class="module-card" data-go="renewals">
+                    <i class="fa-solid fa-rotate"></i>
+                    <h3>Policy Renewal</h3>
+                    <p>View upcoming renewals and manage policies.</p>
+                </div>
+
+                <div class="module-card" data-go="reports">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <h3>Reports</h3>
+                    <p>View insurance reports and business analytics.</p>
+                </div>
+
+                <div class="module-card" data-go="login">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <h3>Login</h3>
+                    <p>Access your InsurancePro account.</p>
+                </div>
+
+                <div class="module-card" data-go="register">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <h3>Register</h3>
+                    <p>Create a new InsurancePro account.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD -->
+ 
+<section class="page" id="dashboard">
+
+    <div class="section-heading">
+        <div>
+            <h1>Dashboard Overview</h1>
+            <p>Insurance statistics and business overview.</p>
+        </div>
+    </div>
+
+    <!-- FIVE DASHBOARD STATISTICS -->
+    <div class="dashboard-stats">
+
+        <div class="stat-card">
+            <i class="fas fa-file-contract"></i>
+            <div>
+                <p>Total Policies</p>
+                <h2 id="totalPolicies">0</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <i class="fas fa-shield-alt"></i>
+            <div>
+                <p>Active Policies</p>
+                <h2 id="activePolicies">0</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <i class="fas fa-clipboard-list"></i>
+            <div>
+                <p>Total Claims</p>
+                <h2 id="totalClaims">0</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <div>
+                <p>Total Customers</p>
+                <h2 id="totalCustomers">0</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <i class="fas fa-rupee-sign"></i>
+            <div>
+                <p>Total Premium Revenue</p>
+                <h2 id="totalRevenue">₹0</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CHART AND RECENT POLICIES -->
+    <div class="dashboard-grid">
+
+        <div class="content-card policy-overview">
+            <h3>Policy Overview</h3>
+            <div class="chart-container">
+                <canvas id="policyChart"></canvas>
+            </div>
+        </div>
+
+        <div class="content-card recent-policies">
+            <h3>Recent Policies</h3>
+
+            <div class="recent-policies-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Policy ID</th>
+                            <th>Customer</th>
+                            <th>Type</th>
+                            <th>Premium</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="dashboardPolicyTable">
+                        <tr>
+                            <td colspan="5">No policies added yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+        <!-- POLICY MANAGEMENT -->
+        <section class="page" id="policies">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Policy Management</h1>
+                    <p>Create and manage insurance policies</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+
+                <h3>Add New Policy</h3>
+
+                <form id="policyForm" class="form-grid">
+
+                    <input id="policyCustomer"
+                        placeholder="Customer Name" required>
+
+                    <select id="policyType" required>
+                        <option value="">Select Policy Type</option>
+                        <option>Life Insurance</option>
+                        <option>Health Insurance</option>
+                        <option>Auto Insurance</option>
+                        <option>Home Insurance</option>
+                        <option>Travel Insurance</option>
+                    </select>
+
+                    <input id="policyPremium" type="number"
+                        min="1" placeholder="Premium Amount (₹)" required>
+
+                    <input id="policyCoverage" type="number"
+                        min="1" placeholder="Coverage Amount (₹)" required>
+
+                    <select id="policyStatus">
+                        <option>Active</option>
+                        <option>Pending</option>
+                        <option>Expired</option>
+                        <option>Renewed</option>
+                        <option>Cancelled</option>
+                    </select>
+
+                    <input id="policyExpiry" type="date" required>
+
+                    <button type="submit" class="primary-btn">
+                        Save Policy
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <h3>All Policies</h3>
+
+                <input class="search-input"
+                    id="policySearch"
+                    placeholder="Search policies...">
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer</th>
+                                <th>Type</th>
+                                <th>Premium</th>
+                                <th>Coverage</th>
+                                <th>Status</th>
+                                <th>Expiry</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="policyTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CLAIMS MANAGEMENT -->
+        <section class="page" id="claims">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Claims Management</h1>
+                    <p>Track and process insurance claims</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+
+                <h3>File a Claim</h3>
+
+                <form id="claimForm" class="form-grid">
+
+                    <input id="claimCustomer"
+                        placeholder="Customer Name" required>
+
+                    <input id="claimPolicy"
+                        placeholder="Policy ID" required>
+
+                    <input id="claimAmount" type="number"
+                        min="1" placeholder="Claim Amount (₹)" required>
+
+                    <select id="claimStatus">
+                        <option>Filed</option>
+                        <option>Under Review</option>
+                        <option>Approved</option>
+                        <option>Settled</option>
+                        <option>Rejected</option>
+                    </select>
+
+                    <button type="submit" class="primary-btn">
+                        Submit Claim
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <h3>All Claims</h3>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer</th>
+                                <th>Policy</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="claimTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER MANAGEMENT -->
+        <section class="page" id="customers">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Customer Management</h1>
+                    <p>Manage your policyholders</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+
+                <h3>Add Customer</h3>
+
+                <form id="customerForm" class="form-grid">
+
+                    <input id="customerName"
+                        placeholder="Full Name" required>
+
+                    <input id="customerEmail" type="email"
+                        placeholder="Email Address" required>
+
+                    <input id="customerPhone" type="tel"
+                        placeholder="Phone Number" required>
+
+                    <input id="customerAddress"
+                        placeholder="Address" required>
+
+                    <button type="submit" class="primary-btn">
+                        Add Customer
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <h3>Customer List</h3>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="customerTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AGENT MANAGEMENT -->
+        <section class="page" id="agents">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Agent Management</h1>
+                    <p>Manage insurance agents and commissions</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+
+                <h3>Add Agent</h3>
+
+                <form id="agentForm" class="form-grid">
+
+                    <input id="agentName"
+                        placeholder="Agent Name" required>
+
+                    <input id="agentEmail" type="email"
+                        placeholder="Email" required>
+
+                    <input id="agentPhone" type="tel"
+                        placeholder="Phone" required>
+
+                    <input id="agentCommission" type="number"
+                        min="0" max="100"
+                        placeholder="Commission (%)" required>
+
+                    <button type="submit" class="primary-btn">
+                        Add Agent
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <h3>Agent List</h3>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Commission</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="agentTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PREMIUM CALCULATOR -->
+        <section class="page" id="premium">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Premium Calculator</h1>
+                    <p>Estimate insurance premium amounts</p>
+                </div>
+            </div>
+
+            <div class="content-card calculator">
+
+                <h3>Calculate Your Premium</h3>
+
+                <label>Policy Type</label>
+
+                <select id="calcType">
+                    <option value="0.02">Life Insurance</option>
+                    <option value="0.04">Health Insurance</option>
+                    <option value="0.05">Auto Insurance</option>
+                    <option value="0.015">Home Insurance</option>
+                    <option value="0.03">Travel Insurance</option>
+                </select>
+
+
+                <label>Coverage Amount (₹)</label>
+
+                <input type="number"
+                    id="calcCoverage"
+                    min="1"
+                    placeholder="Enter coverage amount">
+
+
+                <label>Risk Level</label>
+
+                <select id="calcRisk">
+                    <option value="1">Low</option>
+                    <option value="1.2">Medium</option>
+                    <option value="1.5">High</option>
+                </select>
+
+
+                <button type="button"
+                    class="primary-btn"
+                    id="calculatePremium">
+                    Calculate Premium
+                </button>
+
+                <h2 id="premiumResult">
+                    Estimated Premium: ₹0
+                </h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- POLICY RENEWALS -->
+        <section class="page" id="renewals">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Policy Renewals</h1>
+                    <p>Track policy expiry and renewals</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+
+                <h3>Renewal Tracking</h3>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Policy ID</th>
+                                <th>Customer</th>
+                                <th>Policy Type</th>
+                                <th>Expiry Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="renewalTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS -->
+        <section class="page" id="reports">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Reports & Analytics</h1>
+                    <p>Review and export insurance data</p>
+                </div>
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Policies</p>
+                    <h2 id="reportPolicies">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Claims</p>
+                    <h2 id="reportClaims">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Agents</p>
+                    <h2 id="reportAgents">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <h3>Export Reports</h3>
+
+                <button type="button"
+                    class="primary-btn"
+                    id="exportPolicies">
+                    Export Policies CSV
+                </button>
+
+                <button type="button"
+                    class="primary-btn"
+                    id="exportClaims">
+                    Export Claims CSV
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOGIN -->
+        <section class="page" id="login">
+
+            <div class="content-card auth-card">
+
+                <h1>Welcome Back</h1>
+
+                <p>Login to InsurancePro</p>
+
+                <form id="loginForm">
+
+                    <input id="loginEmail"
+                        type="email"
+                        placeholder="Email Address"
+                        required>
+
+                    <input id="loginPassword"
+                        type="password"
+                        placeholder="Password"
+                        required>
+
+                    <button type="submit" class="primary-btn">
+                        Login
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- REGISTER -->
+        <section class="page" id="register">
+
+            <div class="content-card auth-card">
+
+                <h1>Create Account</h1>
+
+                <p>Register for InsurancePro</p>
+
+                <form id="registerForm">
+
+                    <input id="registerName"
+                        placeholder="Full Name"
+                        required>
+
+                    <input id="registerEmail"
+                        type="email"
+                        placeholder="Email Address"
+                        required>
+
+                    <input id="registerPassword"
+                        type="password"
+                        minlength="6"
+                        placeholder="Password (minimum 6 characters)"
+                        required>
+
+                    <button type="submit" class="primary-btn">
+                        Register
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            © 2026 InsurancePro. All Rights Reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const navLinks = document.querySelectorAll(".nav-link");
+    const pages = document.querySelectorAll(".page");
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menuToggle");
+    const pageTitle = document.getElementById("pageTitle");
+
+    function openPage(pageId) {
+
+        const selectedPage = document.getElementById(pageId);
+
+        if (!selectedPage) return;
+
+        pages.forEach(page => {
+            page.classList.remove("active");
+        });
+
+        selectedPage.classList.add("active");
+
+        navLinks.forEach(link => {
+            link.classList.toggle(
+                "active",
+                link.dataset.page === pageId
+            );
+        });
+
+        const activeLink = document.querySelector(
+            '.nav-link[data-page="' + pageId + '"]'
+        );
+
+        pageTitle.textContent = activeLink
+            ? activeLink.querySelector("span").textContent
+            : "Home";
+
+        sidebar.classList.remove("open");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+
+    // SIDEBAR NAVIGATION
+    navLinks.forEach(link => {
+
+        link.addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+            openPage(this.dataset.page);
+
+        });
+
+    });
+
+
+    // HOME MODULE CARDS
+    document.querySelectorAll(".module-card[data-go]").forEach(card => {
+
+        card.addEventListener("click", function() {
+
+            openPage(this.dataset.go);
+
+        });
+
+    });
+
+
+    // OTHER DATA-GO BUTTONS
+    document.querySelectorAll("[data-go]").forEach(button => {
+
+        if (button.classList.contains("module-card")) return;
+
+        button.addEventListener("click", function() {
+
+            openPage(this.dataset.go);
+
+        });
+
+    });
+
+
+    // MOBILE SIDEBAR
+    if (menuToggle) {
+
+        menuToggle.addEventListener("click", function() {
+
+            sidebar.classList.toggle("open");
+
+        });
+
+    }
+
+
+    // START ON HOME PAGE
+    openPage("home");
+
+});
+</script>
+
+</body>
+</html>
